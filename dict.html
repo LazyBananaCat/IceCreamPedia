@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Словник сленгових слів — IceCreamPedia</title>
+  <link rel="stylesheet" href="styled.css">
+  <style>
+    .dictionary-page {
+      margin: 0;
+      min-width: 0;
+      color: #172b46;
+      background: linear-gradient(165deg, #e8f3ff, #f7faff 32rem);
+      font: 1rem/1.55 "Segoe UI", system-ui, sans-serif;
+    }
+    .dictionary-page *, .dictionary-page *::before, .dictionary-page *::after {
+      box-sizing: border-box;
+    }
+    .dictionary-page a { color: #1c4f83; }
+    .dictionary-page :focus-visible { outline: 2px solid #165a99; outline-offset: 4px; }
+    .dictionary-page [hidden] { display: none !important; }
+    .dictionary-page .skip-link {
+      position: absolute;
+      z-index: 1;
+      padding: .6rem 1rem;
+      background: #fff;
+      transform: translateY(-150%);
+    }
+    .dictionary-page .skip-link:focus { transform: translateY(0); }
+    .dictionary-page .site-header {
+      border-bottom: 1px solid #bdcee2;
+      background: #f6faff;
+    }
+    .dictionary-page .dict-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .45rem 1.25rem;
+      width: min(72rem, 100% - 2rem);
+      margin-inline: auto;
+      padding: .6rem 0;
+    }
+    .dictionary-page .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: #163a62;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dictionary-page .site-brand img { width: 2.25rem; height: 2.25rem; }
+    .dictionary-page .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      background: transparent;
+      list-style: none;
+    }
+    .dictionary-page .site-nav li { float: none; }
+    .dictionary-page .site-nav a {
+      display: block;
+      padding: .35rem .55rem;
+      border-radius: .35rem;
+      background: transparent;
+      color: #244b73;
+      font-size: .88rem;
+      text-align: left;
+      text-decoration: none;
+    }
+    .dictionary-page .site-nav a:hover,
+    .dictionary-page .site-nav a[aria-current="page"] { background: #dceafb; color: #14395f; }
+    .dictionary-page .site-content {
+      width: min(69rem, 100% - 2rem);
+      margin-inline: auto;
+      padding-block: clamp(2rem, 6vw, 4.25rem) 3rem;
+    }
+    .dictionary-page h1 {
+      margin: 0 0 .65rem;
+      color: #173b63;
+      font-size: clamp(1.85rem, 4.8vw, 3.15rem);
+      line-height: 1.1;
+      text-align: left;
+      letter-spacing: -.035em;
+    }
+    .dictionary-page p { margin: 0; color: inherit; }
+    .dictionary-page .dict-intro { max-width: 46rem; color: #3f5873; }
+    .dictionary-page .dict-tools { margin-block: 1.5rem 1.2rem; }
+    .dictionary-page .dict-tools label { display: block; margin-bottom: .35rem; font-weight: 650; }
+    .dictionary-page input[type="search"] {
+      width: min(100%, 26rem);
+      min-height: 2.7rem;
+      padding: .5rem .75rem;
+      border: 1px solid #86a2bf;
+      border-radius: .45rem;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+    .dictionary-page .dict-status { margin-top: .5rem; color: #3f5873; font-size: .875rem; }
+    .dictionary-page .dict-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+      margin: 1.4rem 0 0;
+    }
+    .dictionary-page .dict-entry {
+      min-width: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid #cbd9e8;
+      border-top: 2px solid #759cca;
+      border-radius: .55rem;
+      background: #fff;
+      box-shadow: 0 3px 10px #193e670c;
+      overflow-wrap: anywhere;
+    }
+    .dictionary-page dt { margin-bottom: .35rem; color: #173b63; font-size: 1.15rem; font-weight: 700; }
+    .dictionary-page dt span { margin-left: .25rem; color: #536b84; font-size: .85rem; font-weight: 500; }
+    .dictionary-page dd { margin: 0; }
+    .dictionary-page .dict-example { margin-top: .6rem; color: #415b75; font-style: italic; }
+    @media (max-width: 42rem) {
+      .dictionary-page .dict-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="dictionary-page">
+  <a href="#main-content" class="skip-link">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="dict-header-inner">
+      <a href="main.html" class="site-brand"><img src="logo.png" width="36" height="36" alt="">IceCreamPedia_Nuovo</a>
+      <nav aria-label="Головна навігація">
+        <ul class="site-nav">
+          <li><a href="main.html">Головна</a></li>
+          <li><a href="rules.html">Правила сайту</a></li>
+          <li><a href="about.html">Про сайт</a></li>
+          <li><a href="dict.html" aria-current="page">Словник сленгових слів</a></li>
+          <li><a href="order.html">Сторінка на замовлення</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="site-content">
+    <h1>Словник сленгових слів</h1>
+    <p class="dict-intro">Сучасні слова з чатів, соцмереж та ігор. До кожного є коротке пояснення й приклад, як його вживають.</p>
+    <div class="dict-tools" id="dict-tools" hidden>
+      <label for="dict-search">Пошук слова</label>
+      <input type="search" id="dict-search" placeholder="Спробуй «крінж» або «rizz»" autocomplete="off" spellcheck="false" aria-controls="dict-list">
+      <p class="dict-status" id="dict-status" role="status"></p>
+    </div>
+    <dl class="dict-list" id="dict-list">
+      <div class="dict-entry" data-aliases="сікс севен шість сім">
+        <dt>67 <span lang="en">six seven</span></dt>
+        <dd>
+          <p>Абсурдний мем-вигук, який вставляють у розмову заради жарту. Значення залежить від ситуації й часто зводиться до того, що всі впізнали мем.</p>
+          <p class="dict-example">Хтось сказав «шість-сім хвилин» — і весь чат відповів «67».</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="аура пойнти aura points">
+        <dt>Аура <span lang="en">aura</span></dt>
+        <dd>
+          <p>Жартівлива міра харизми або крутості. У мемах «бали аури» можна набрати вдалим вчинком або втратити через незручну ситуацію.</p>
+          <p class="dict-example">З першого разу влучив папірцем у смітник. Плюс сто аури.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Аура-фармінг <span lang="en">aura farming</span></dt>
+        <dd>
+          <p>Дії, якими хтось навмисно додає собі «аури» в очах інших, наприклад ефектно позує або показово тримається спокійно.</p>
+          <p class="dict-example">Він вийшов на сцену в окулярах і мовчки поправив мікрофон. Аура-фармінг.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>База <span lang="en">based</span></dt>
+        <dd>
+          <p>Коротка реакція на думку, з якою погоджуєшся. За змістом близька до «точно сказано».</p>
+          <p class="dict-example">— Першу пару краще починати пізніше. — База.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="байтити">
+        <dt>Байт <span lang="en">bait</span></dt>
+        <dd>
+          <p>Приманка, якою намагаються викликати реакцію, змусити когось натиснути на посилання або спровокувати певний хід у грі.</p>
+          <p class="dict-example">Цей заголовок — байт. У самому відео обіцяного моменту немає.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="brainrot брейн рот">
+        <dt>Брейнрот <span lang="en">brain rot</span></dt>
+        <dd>
+          <p>Жартівлива назва для абсурдного або одноманітного контенту, який затягує й застрягає в голові. Так само кажуть про відчуття після тривалого гортання таких роликів.</p>
+          <p class="dict-example">У мене вже третій день у голові та сама пісня з брейнрот-мемів.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Вайб <span lang="en">vibe</span></dt>
+        <dd>
+          <p>Враження або настрій, який створюють людина, місце, музика чи ситуація.</p>
+          <p class="dict-example">У цієї кав’ярні вайб тихого недільного ранку.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="гейткіп гейткіпінг gatekeep">
+        <dt>Гейткіпити <span lang="en">gatekeeping</span></dt>
+        <dd>
+          <p>Приховувати джерело знахідки або вирішувати за інших, хто «достатньо свій» для певної спільноти. У чатах часто кажуть так, коли хтось не ділиться рекомендацією.</p>
+          <p class="dict-example">Не гейткіп, скинь назву треку.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="глоу ап glow up glowup">
+        <dt>Глоуап <span lang="en">glow-up</span></dt>
+        <dd>
+          <p>Помітна зміна на краще. Найчастіше так оцінюють зміни в зовнішності, стилі або впевненості людини.</p>
+          <p class="dict-example">Порівняв фото з першого курсу й теперішні. Оце глоуап.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="ґостинг гостінг гостити">
+        <dt>Гостинг <span lang="en">ghosting</span></dt>
+        <dd>
+          <p>Раптове припинення спілкування без пояснення після того, як люди вже якийсь час підтримували контакт.</p>
+          <p class="dict-example">Ми переписувалися три тижні, а потім він перестав відповідати. Типовий гостинг.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="деллулу">
+        <dt>Делулу <span lang="en">delulu</span></dt>
+        <dd>
+          <p>Іронічно про людину або стан, коли в бажаний сценарій вірять без достатніх підстав. Часто так жартують із себе.</p>
+          <p class="dict-example">Я трохи делулу: думаю, що встигну три лаби за один вечір.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="думскрол doom scrolling">
+        <dt>Думскролінг <span lang="en">doomscrolling</span></dt>
+        <dd>
+          <p>Тривале гортання тривожних новин або публікацій, від яких важко відірватися.</p>
+          <p class="dict-example">Зайшов глянути одну новину й на годину застряг у думскролінгу.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="imbalanced">
+        <dt>Імба <span lang="en">imba</span></dt>
+        <dd>
+          <p>В іграх — герой, предмет або прийом, який дає надмірну перевагу. У розмові так називають щось дуже вдале чи зручне.</p>
+          <p class="dict-example">Пошук по всіх конспектах одразу — імба перед модулем.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="канон канонічна подія">
+        <dt>Канон-івент <span lang="en">canon event</span></dt>
+        <dd>
+          <p>У мемах — ситуація, яку жартома подають як неминучий етап життя або досвід, що помітно змінює людину.</p>
+          <p class="dict-example">Перша пара о восьмій після безсонної ночі — канон-івент першокурсника.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="кенсел кенселінг cancel culture">
+        <dt>Кенселити <span lang="en">cancel</span></dt>
+        <dd>
+          <p>Публічно відмовлятися від підтримки людини чи бренду через вчинок або висловлювання. У розмові вживається й перебільшено, як жарт.</p>
+          <p class="dict-example">Після тієї заяви частина підписників почала кенселити блогера.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Краш <span lang="en">crush</span></dt>
+        <dd>
+          <p>Людина, яка дуже подобається, зазвичай у романтичному сенсі.</p>
+          <p class="dict-example">У мене новий краш — хлопець із сусідньої групи.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="крінжово кринж">
+        <dt>Крінж <span lang="en">cringe</span></dt>
+        <dd>
+          <p>Сильна ніяковість, часто за чужі слова або вчинки. Так само називають ситуацію, що викликає це відчуття.</p>
+          <p class="dict-example">Мене досі бере крінж, коли бачу свій перший ролик.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="кукед айм кукд">
+        <dt>Кукд <span lang="en">cooked</span></dt>
+        <dd>
+          <p>Мемне «мені кінець» або «справа кепська». Так кажуть про себе чи інших, коли ситуація виглядає безнадійною.</p>
+          <p class="dict-example">До здачі п’ять хвилин, а проєкт не запускається. Я кукд.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="локін locked in">
+        <dt>Лок-ін <span lang="en">lock in</span></dt>
+        <dd>
+          <p>Заклик зосередитися на справі й відкласти те, що відволікає. «Locked in» кажуть про стан повної зосередженості.</p>
+          <p class="dict-example">Завтра захист. Пора лок-ін: телефон убік і доробляємо.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Лор <span lang="en">lore</span></dt>
+        <dd>
+          <p>Передісторія вигаданого світу, персонажа або мему. У чаті це також давні історії й жарти, які пояснюють, чому всі реагують саме так.</p>
+          <p class="dict-example">Чому сервер називається «Підвал»? Там цілий лор.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Мід <span lang="en">mid</span></dt>
+        <dd>
+          <p>Оцінка чогось як посереднього або нічим особливого.</p>
+          <p class="dict-example">Фінал серіалу розхвалили, а для мене він мід.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="енпісі">
+        <dt>НПС <span lang="en">NPC</span></dt>
+        <dd>
+          <p>У грі — персонаж, яким керує програма. У мемах так жартома описують людину, яка ніби діє за завченим сценарієм. Може прозвучати образливо.</p>
+          <p class="dict-example">Щоразу кажу на касі «і вам» після «смачного». Я НПС.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="пік мі pick me">
+        <dt>Пікмі <span lang="en">pick-me</span></dt>
+        <dd>
+          <p>Критичне прізвисько для людини, яка шукає схвалення, підкреслюючи свою винятковість і знецінюючи інших.</p>
+          <p class="dict-example">Він назвав усіх одногрупників нудними, щоб самому виглядати цікавішим. Це прозвучало як пікмі.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="point of view">
+        <dt>ПОВ <span lang="en">POV</span></dt>
+        <dd>
+          <p>Позначка «від першої особи» або «уяви, що ти в цій ситуації», яку часто ставлять на початку підпису до відео чи мему.</p>
+          <p class="dict-example">POV: ти сів у трамвай, за яким щойно біг два квартали.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="ред флаг червоний прапорець">
+        <dt>Ред-флег <span lang="en">red flag</span></dt>
+        <dd>
+          <p>Тривожна ознака в поведінці людини або в ситуації, яка дає привід придивитися уважніше.</p>
+          <p class="dict-example">Коли людина постійно ігнорує твої прямі прохання, це ред-флег.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="рейдж бейт ragebait">
+        <dt>Рейджбейт <span lang="en">rage bait</span></dt>
+        <dd>
+          <p>Публікація, яку навмисно роблять дратівливою чи провокативною, щоб люди сперечалися, коментували або поширювали її.</p>
+          <p class="dict-example">Пост про «найгіршу музику у світі» схожий на рейджбейт для фанатів.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="різ ріс рісс ризз">
+        <dt>Різз <span lang="en">rizz</span></dt>
+        <dd>
+          <p>Харизма й уміння зацікавити людину в знайомстві або флірті.</p>
+          <p class="dict-example">Вона познайомилася з усією компанією за п’ять хвилин. Оце різз.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="рофлити rolling on the floor laughing">
+        <dt>Рофл <span lang="en">ROFL</span></dt>
+        <dd>
+          <p>Жарт або реакція на щось дуже смішне. Фразою «це рофл» також уточнюють, що сказане було жартом.</p>
+          <p class="dict-example">Про пару о шостій ранку я написав для рофлу.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="сигма sigma male">
+        <dt>Сігма <span lang="en">sigma</span></dt>
+        <dd>
+          <p>Мемний образ самостійної та незворушної людини, яка діє по-своєму. У чатах слово часто вживають іронічно.</p>
+          <p class="dict-example">З’їв обід наодинці й пішов далі без пояснень. Сігма.</p>
+        </dd>
+      </div>
+      <div class="dict-entry">
+        <dt>Скібіді <span lang="en">skibidi</span></dt>
+        <dd>
+          <p>Абсурдне мемне слово, яке поширилося завдяки серіалу Skibidi Toilet. Ним можуть жартівливо позначати щось дивне або просто обігрувати сам мем.</p>
+          <p class="dict-example">У відео був такий дивний монтаж, що в коментарях писали «скібіді».</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="слеїти">
+        <dt>Слей <span lang="en">slay</span></dt>
+        <dd>
+          <p>Захоплена реакція на ефектний вигляд, виступ або дуже вдалий результат.</p>
+          <p class="dict-example">Ти так впевнено відповіла на всі питання після виступу. Слей!</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="AI slop ші слоп">
+        <dt>Слоп <span lang="en">slop</span></dt>
+        <dd>
+          <p>Потік низькоякісного цифрового контенту. Часто так називають масово згенеровані ШІ дописи, картинки або ролики.</p>
+          <p class="dict-example">Половина рекомендацій — однакові ШІ-ролики з тим самим голосом. Суцільний слоп.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="софт лаунч софтлонч">
+        <dt>Софт-лонч <span lang="en">soft launch</span></dt>
+        <dd>
+          <p>У соцмережах — непрямий натяк на нові стосунки, наприклад спільне фото, на якому ще не видно обличчя іншої людини.</p>
+          <p class="dict-example">Дві чашки, чиєсь плече в кадрі — схоже, це софт-лонч.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="тач грас тач грасс тач ґрасс">
+        <dt>Тач ґрас <span lang="en">touch grass</span></dt>
+        <dd>
+          <p>Іронічна порада відкласти екран, вийти надвір або бодай на час перемкнутися з онлайн-суперечки на звичайні справи.</p>
+          <p class="dict-example">Ми годину сперечаємося про аватарку. Нам усім пора тач ґрас.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="тільтанути тільтувати">
+        <dt>Тільт <span lang="en">tilt</span></dt>
+        <dd>
+          <p>Роздратування, через яке людина втрачає зосередженість і починає діяти гірше. Вислів прийшов з ігор.</p>
+          <p class="dict-example">Після трьох програних матчів я вже в тільті.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="fear of missing out">
+        <dt>Фомо <span lang="en">FOMO</span></dt>
+        <dd>
+          <p>Відчуття, що пропускаєш щось цікаве чи важливе, поки інші встигають у цьому взяти участь.</p>
+          <p class="dict-example">Побачив фото з концерту й відчув фомо, хоча сам вирішив не йти.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="чіл чілити чіллити">
+        <dt>Чілити <span lang="en">chill</span></dt>
+        <dd>
+          <p>Відпочивати або проводити час у спокійному темпі, без зайвого напруження.</p>
+          <p class="dict-example">Після останньої пари просто почілимо в парку.</p>
+        </dd>
+      </div>
+      <div class="dict-entry" data-aliases="шипінг шіпити shipping">
+        <dt>Шипити <span lang="en">ship</span></dt>
+        <dd>
+          <p>Уявляти двох персонажів або людей романтичною парою й уболівати за їхні стосунки.</p>
+          <p class="dict-example">Фанати шиплять цих героїв із першої серії.</p>
+        </dd>
+      </div>
+    </dl>
+  </main>
+  <script>
+    (() => {
+      const search = document.querySelector("#dict-search");
+      const status = document.querySelector("#dict-status");
+      const list = document.querySelector("#dict-list");
+
+      function normalize(value) {
+        return value.normalize("NFC")
+          .toLocaleLowerCase("uk")
+          .replace(/[-‐‑–—]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      const entries = Array.from(list.children, (element) => ({
+        element,
+        name: normalize(`${element.querySelector("dt").textContent} ${element.dataset.aliases ?? ""}`),
+      }));
+
+      function showMatches() {
+        const terms = normalize(search.value).split(" ").filter(Boolean);
+        let count = 0;
+        for (const { element, name } of entries) {
+          const matches = terms.every((term) => name.includes(term));
+          element.hidden = !matches;
+          if (matches) count += 1;
+        }
+        status.textContent = count > 0
+          ? `Знайдено ${count} із ${entries.length}`
+          : "Слів не знайдено. Спробуй інший варіант написання.";
+      }
+
+      search.addEventListener("input", showMatches);
+      showMatches();
+      document.querySelector("#dict-tools").hidden = false;
+    })();
+  </script>
+</body>
+</html>
